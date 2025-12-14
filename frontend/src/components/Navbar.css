@@ -1,3 +1,4 @@
+
 .navbar-container {
   display: flex;
   justify-content: space-between; 
@@ -32,21 +33,42 @@
   gap: 30px;
 }
 
-/* Estilos de los enlaces normales */
+
 .navbar-links a {
   text-decoration: none;
   color: #555;
   font-size: 1rem;
-  font-weight: 500; /* Grosor base del navbar */
+  font-weight: 500; 
   padding-bottom: 5px;
-  transition: color 0.3s ease, border-bottom 0.3s ease;
+  position: relative; 
+  display: inline-block;
+  transition: color 0.3s ease;
 }
+
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  width: 0; 
+  height: 2px; 
+  display: block;
+  bottom: 0;
+  left: 0;
+  background: #5a8a66; 
+  transition: width 0.3s ease;
+}
+
 
 .navbar-links a:hover,
 .navbar-links a.active {
   color: #5a8a66;
-  border-bottom: 2px solid #5a8a66;
 }
+
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
+  width: 100%; 
+}
+
 
 .navbar-right {
   display: flex;
@@ -245,6 +267,7 @@
   border-radius: 4px;
 }
 
+/* --- MODAL --- */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -319,32 +342,47 @@
   background-color: #c0392b;
 }
 
-/* --- ESTILOS PARA DROPDOWN "OTRAS" --- */
 
 .nav-item-dropdown {
   position: relative;
   cursor: pointer;
-  padding-bottom: 15px; /* Puente invisible hacia el menú */
+  padding-bottom: 15px; 
   margin-bottom: -15px;
 }
 
-/* ESTILO DEL LINK PADRE */
 .nav-link-span {
   color: #555;
   font-size: 1rem;
-  font-weight: 500; /* Igual que .navbar-links a */
+  font-weight: 500;
   font-family: inherit; 
   padding-bottom: 5px;
+  position: relative; 
+  display: inline-block;
   transition: color 0.3s ease;
-  display: flex;
   align-items: center;
 }
+
+.nav-link-span::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  bottom: 0;
+  left: 0;
+  background: #5a8a66;
+  transition: width 0.3s ease;
+}
+
 
 .nav-item-dropdown:hover .nav-link-span {
   color: #5a8a66;
 }
 
-/* Menú desplegable */
+.nav-item-dropdown:hover .nav-link-span::after {
+  width: 100%;
+}
+
 .nav-item-dropdown .dropdown-menu {
   display: none;
   position: absolute;
@@ -361,7 +399,6 @@
   gap: 0 !important;
 }
 
-/* Mostrar menú SOLO al hacer hover en el padre */
 .nav-item-dropdown:hover .dropdown-menu {
   display: flex;
   animation: fadeIn 0.2s ease-in-out;
@@ -378,11 +415,15 @@
   color: #555;
   text-decoration: none;
   font-size: 0.95rem;
-  font-weight: 500; /* CAMBIADO: Ahora es 500 para igualar el grosor del navbar */
+  font-weight: 500;
   transition: background 0.2s, color 0.2s;
-  border-bottom: none !important;
+  border-bottom: none !important; 
   width: 100%;
   box-sizing: border-box;
+}
+
+.nav-item-dropdown .dropdown-menu a::after {
+    display: none;
 }
 
 .nav-item-dropdown .dropdown-menu a:hover {

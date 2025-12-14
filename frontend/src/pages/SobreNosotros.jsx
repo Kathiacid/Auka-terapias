@@ -1,18 +1,32 @@
 import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { 
+  faLeaf, 
+  faWheatAwn, 
+  faFlask, 
+  faSpa, 
+  faMugHot, 
+  faBottleDroplet, 
+  faBookOpen, 
+  faPumpSoap, 
+  faGift,
+  faLocationDot,
+  faClock
+} from '@fortawesome/free-solid-svg-icons';
 import './SobreNosotros.css'; 
 
 const AboutUs = () => {
 
   const icons = {
-    leaf: "🌿",
-    harvest: "🌾",
-    flask: "⚗️",
-    bulkHerbs: "🍃",
-    teaMix: "☕",
-    tincture: "🧴",
-    workshop: "📖",
-    personalCare: "🪮",
-    gift: "🎁"
+    leaf: faLeaf,             
+    harvest: faWheatAwn,      
+    flask: faFlask,          
+    bulkHerbs: faSpa,        
+    teaMix: faMugHot,        
+    tincture: faBottleDroplet,
+    workshop: faBookOpen,    
+    personalCare: faPumpSoap, 
+    gift: faGift              
   };
 
   return (
@@ -42,7 +56,6 @@ const AboutUs = () => {
         </div>
       </section>
 
-
       <section className="how-we-work-section">
         <div className="centered-header-block">
           <h2 className="centered-title">¿Cómo trabaja Auka?</h2>
@@ -55,7 +68,7 @@ const AboutUs = () => {
         <div className="process-cards-grid">
           <div className="process-card">
             <div className="process-icon-circle">
-              <span>{icons.leaf}</span>
+              <FontAwesomeIcon icon={icons.leaf} />
             </div>
             <h3 className="process-card-title">Cultivo Orgánico</h3>
             <p className="process-card-text">
@@ -66,7 +79,7 @@ const AboutUs = () => {
       
           <div className="process-card">
             <div className="process-icon-circle">
-              <span>{icons.harvest}</span>
+              <FontAwesomeIcon icon={icons.harvest} />
             </div>
             <h3 className="process-card-title">Cosecha Consciente</h3>
             <p className="process-card-text">
@@ -77,7 +90,7 @@ const AboutUs = () => {
       
           <div className="process-card">
             <div className="process-icon-circle">
-              <span>{icons.flask}</span>
+              <FontAwesomeIcon icon={icons.flask} />
             </div>
             <h3 className="process-card-title">Secado y Empaque</h3>
             <p className="process-card-text">
@@ -99,14 +112,18 @@ const AboutUs = () => {
 
         <div className="offerings-grid">
           <div className="offering-card">
-            <div className="offering-icon-wrapper"><span>{icons.bulkHerbs}</span></div>
+            <div className="offering-icon-wrapper">
+                <FontAwesomeIcon icon={icons.bulkHerbs} />
+            </div>
             <div className="offering-content">
               <h3 className="offering-card-title">Hierbas a Granel</h3>
               <p className="offering-card-text">Selección pura para tus infusiones y remedios.</p>
             </div>
           </div>
           <div className="offering-card">
-            <div className="offering-icon-wrapper"><span>{icons.teaMix}</span></div>
+            <div className="offering-icon-wrapper">
+                <FontAwesomeIcon icon={icons.teaMix} />
+            </div>
             <div className="offering-content">
               <h3 className="offering-card-title">Mezclas de Infusiones</h3>
               <p className="offering-card-text">Combinaciones expertas para cada momento del día.</p>
@@ -114,14 +131,18 @@ const AboutUs = () => {
           </div>
 
           <div className="offering-card">
-            <div className="offering-icon-wrapper"><span>{icons.tincture}</span></div>
+            <div className="offering-icon-wrapper">
+                <FontAwesomeIcon icon={icons.tincture} />
+            </div>
             <div className="offering-content">
               <h3 className="offering-card-title">Tinturas y Extractos</h3>
               <p className="offering-card-text">El poder concentrado de las plantas en cada gota.</p>
             </div>
           </div>
           <div className="offering-card">
-            <div className="offering-icon-wrapper"><span>{icons.workshop}</span></div>
+            <div className="offering-icon-wrapper">
+                <FontAwesomeIcon icon={icons.workshop} />
+            </div>
             <div className="offering-content">
               <h3 className="offering-card-title">Talleres y Educación</h3>
               <p className="offering-card-text">Compartimos el conocimiento sobre el uso de las hierbas.</p>
@@ -129,14 +150,18 @@ const AboutUs = () => {
           </div>
 
           <div className="offering-card">
-            <div className="offering-icon-wrapper"><span>{icons.personalCare}</span></div>
+            <div className="offering-icon-wrapper">
+                <FontAwesomeIcon icon={icons.personalCare} />
+            </div>
             <div className="offering-content">
               <h3 className="offering-card-title">Cuidado Personal</h3>
               <p className="offering-card-text">Productos botánicos para nutrir tu piel y cabello.</p>
             </div>
           </div>
           <div className="offering-card">
-            <div className="offering-icon-wrapper"><span>{icons.gift}</span></div>
+            <div className="offering-icon-wrapper">
+                <FontAwesomeIcon icon={icons.gift} />
+            </div>
             <div className="offering-content">
               <h3 className="offering-card-title">Kits de Regalo</h3>
               <p className="offering-card-text">Regala bienestar con nuestras selecciones especiales.</p>
@@ -165,12 +190,12 @@ const AboutUs = () => {
               <h3 className="location-name">Casa la Escoba</h3>
               
               <div className="location-info-row">
-                <span>📍</span>
+                <span><FontAwesomeIcon icon={faLocationDot} /></span>
                 <p>Rozas 974, Concepción</p>
               </div>
               
               <div className="location-info-row">
-                <span>🕒</span>
+                <span><FontAwesomeIcon icon={faClock} /></span>
                 <p>Lunes a Sábado: 10am - 8pm</p>
               </div>
 
@@ -187,12 +212,12 @@ const AboutUs = () => {
               <h3 className="location-name">Tienda Prana</h3>
               
               <div className="location-info-row">
-                <span>📍</span>
+                <span><FontAwesomeIcon icon={faLocationDot} /></span>
                 <p>Cochrane 791, Concepción.</p>
               </div>
               
               <div className="location-info-row">
-                <span>🕒</span>
+                <span><FontAwesomeIcon icon={faClock} /></span>
                 <p>Martes a Domingo: 11am - 7pm</p>
               </div>
 

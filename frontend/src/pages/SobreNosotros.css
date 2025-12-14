@@ -1,49 +1,59 @@
+
 :root {
-  --color-primary-green: #8e9d73; 
-  --color-bg-cream: #f9f6e8;      
-  --color-card-bg: #f4f2e6;       
-  --color-text-dark: #333333;
-  --color-text-gray: #666666;
+  --color-primary-green: #7d9668;
+  --color-dark-green: #5a6e48;  
+  --color-bg-base: #f7f9f7;       
+  --color-card-bg: #ffffff;      
+  --color-text-dark: #2c332e;     
   --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --shadow-soft: 0 10px 30px rgba(125, 150, 104, 0.08); 
+  --shadow-hover: 0 20px 40px rgba(125, 150, 104, 0.15);
+  --shadow-icon: 0 8px 20px rgba(125, 150, 104, 0.3);
 }
+
 
 .about-us-container {
   font-family: var(--font-family);
   color: var(--color-text-dark);
-  padding: 60px 20px;
-  max-width: 1100px; 
+  padding: 80px 20px;
+  max-width: 1100px;
   margin: 0 auto;
+  
+
+  background: #fcfcfc;
 }
+
 
 .centered-header-block {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 70px;
 }
 
 .centered-title {
-  font-size: 2.2rem;
+  font-size: 2.5rem;
   margin-bottom: 20px;
   position: relative;
   display: inline-block;
+  color: var(--color-dark-green);
 }
 
 .centered-title::after {
   content: '';
   display: block;
-  width: 50px;
-  height: 3px;
-  background-color: var(--color-primary-green);
-  margin: 20px auto 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(to right, var(--color-primary-green), transparent);
+  margin: 15px auto 0;
+  border-radius: 2px;
 }
 
 .centered-subtitle {
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: var(--color-text-gray);
-  max-width: 750px;
+  max-width: 700px;
   margin: 0 auto;
   line-height: 1.6;
 }
-
 
 .intro-section {
   display: flex;
@@ -57,33 +67,22 @@
 }
 
 .intro-title {
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   margin-bottom: 30px;
   font-weight: 700;
-  position: relative;
-}
-
-.intro-title::after {
-  content: '';
-  display: block;
-  width: 50px;
-  height: 3px;
-  background-color: var(--color-primary-green);
-  margin-top: 15px;
+  color: var(--color-dark-green);
 }
 
 .intro-text {
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1.1rem;
+  line-height: 1.8;
   color: var(--color-text-gray);
   margin-bottom: 25px;
 }
 
 .intro-image-wrapper {
   flex: 1;
-  background-color: var(--color-bg-cream);
-  border-radius: 20px;
-  padding: 20px;
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -92,10 +91,16 @@
 .intro-image {
   width: 100%;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 20px 20px 0 var(--color-primary-green), 
+              0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
 }
+
+.intro-image:hover {
+  transform: scale(1.02);
+}
+
 .how-we-work-section {
   margin-bottom: 120px;
 }
@@ -103,49 +108,41 @@
 .process-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 40px;
   align-items: stretch;
 }
 
 .process-card {
   background-color: var(--color-card-bg);
-  border-radius: 16px;
-  padding: 40px 25px;
+  border-radius: 20px;
+  padding: 50px 30px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   height: 100%;
+  /* Profundidad */
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.process-card:hover {
+  transform: translateY(-10px); 
+  box-shadow: var(--shadow-hover);
 }
 
 .process-icon-circle {
-  width: 80px;
-  height: 80px;
-  background-color: var(--color-primary-green);
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 25px;
-}
-
-.process-icon-circle span {
-  font-size: 2.2rem;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, var(--color-primary-green), var(--color-dark-green));
+  box-shadow: var(--shadow-icon);
   color: white; 
-}
-
-.process-card-title {
-  font-size: 1.3rem;
-  margin-bottom: 15px;
-  color: var(--color-text-dark);
-  font-weight: 700;
-}
-
-.process-card-text {
-  font-size: 0.95rem;
-  color: var(--color-text-gray);
-  line-height: 1.5;
-  margin: 0;
 }
 
 .what-we-do-section {
@@ -161,19 +158,35 @@
 .offering-card {
   background-color: var(--color-card-bg);
   border-radius: 16px;
-  padding: 30px 25px;
+  padding: 30px;
   display: flex;
   align-items: flex-start;
   gap: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.offering-card:hover {
+  background-color: white;
+  box-shadow: var(--shadow-soft);
+  transform: translateX(5px);
+  border-color: var(--color-primary-green);
 }
 
 .offering-icon-wrapper {
   flex: 0 0 auto;
+  width: 60px;
+  height: 60px;
+  background-color: #f1f4ed; 
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.offering-icon-wrapper span {
-  font-size: 2.2rem;
+.offering-icon-wrapper svg {
   color: var(--color-primary-green);
+  font-size: 1.5rem; 
 }
 
 .offering-content {
@@ -181,17 +194,10 @@
 }
 
 .offering-card-title {
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-  color: var(--color-text-dark);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--color-dark-green);
   font-weight: 700;
-}
-
-.offering-card-text {
-  font-size: 0.9rem;
-  color: var(--color-text-gray);
-  line-height: 1.4;
-  margin: 0;
 }
 
 .locations-section {
@@ -201,15 +207,23 @@
 .locations-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
+  gap: 40px;
 }
 
 .location-card {
   background-color: var(--color-card-bg);
-  border-radius: 16px;
-  overflow: hidden; 
+  border-radius: 20px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.location-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
 }
 
 .location-image {
@@ -219,61 +233,66 @@
 }
 
 .location-details {
-  padding: 30px;
+  padding: 35px;
   flex: 1;
 }
 
 .location-name {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 700;
   margin-bottom: 20px;
-  color: var(--color-text-dark);
+  color: var(--color-dark-green);
 }
 
 .location-info-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 15px;
+  margin-bottom: 15px;
   color: var(--color-text-gray);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
-.location-info-row span {
-    font-size: 1.1rem;
+.location-info-row svg {
+  color: var(--color-primary-green);
+  width: 20px;
 }
 
 .map-link {
-  color: var(--color-primary-green);
-  font-weight: 600;
-  text-decoration: none;
-  margin-top: 20px;
   display: inline-block;
-  font-size: 0.95rem;
-  transition: opacity 0.2s;
+  margin-top: 20px;
+  padding: 10px 25px;
+  background-color: var(--color-primary-green);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(142, 157, 115, 0.3);
+  transition: all 0.3s ease;
 }
 
 .map-link:hover {
-    opacity: 0.8;
+  background-color: var(--color-dark-green);
+  box-shadow: 0 6px 15px rgba(142, 157, 115, 0.5);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 960px) {
   .intro-section {
     flex-direction: column;
-    gap: 40px;
+    text-align: center;
   }
-  .intro-image-wrapper {
-    width: 100%;
+  
+  .intro-title::after {
+    margin: 15px auto 0;
   }
 
   .process-cards-grid,
   .offerings-grid,
   .locations-grid {
-    grid-template-columns: 1fr; 
-    gap: 20px;
-  }
-
-  .intro-title, .centered-title {
-    font-size: 2rem;
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
